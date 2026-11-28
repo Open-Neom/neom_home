@@ -23,7 +23,6 @@ import 'package:neom_core/utils/app_gates.dart';
 import 'package:neom_core/utils/constants/app_route_constants.dart';
 import 'package:neom_core/utils/enums/app_in_use.dart';
 import 'package:neom_core/utils/enums/itemlist_type.dart';
-import 'package:neom_core/utils/enums/profile_type.dart';
 import 'package:neom_core/utils/enums/search_type.dart';
 import 'package:neom_core/utils/enums/user_role.dart';
 import 'package:neom_core/utils/enums/verification_level.dart';
@@ -92,14 +91,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
     }
     return Sint.find<UserService>().user.userRole.value >
         UserRole.subscriber.value;
-  }
-
-  bool get _hasApprovedRoom {
-    if (!Sint.isRegistered<UserService>()) return false;
-    final service = Sint.find<UserService>();
-    return service.user.hasApprovedRehearsalRoom ||
-        service.profile.hasApprovedRehearsalRoom ||
-        service.profile.type == ProfileType.facilitator;
   }
 
   /// How often unread counts are refreshed while the tab is visible.
@@ -477,13 +468,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     expanded: widget.expanded,
                     onTap: () => Sint.toNamed(AppRouteConstants.booking),
                   ),
-                if (AppConfig.instance.appInUse == AppInUse.g && _profileId.isNotEmpty)
-                  _NavItem(
-                    icon: _hasApprovedRoom ? Icons.meeting_room_outlined : Icons.add_business_outlined,
-                    label: _hasApprovedRoom ? 'Mi Sala de Ensayo' : 'Registrar Sala',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(_hasApprovedRoom ? '/booking/host' : '/booking/register-room'),
-                  ),
                 if (AppFlavour.showGalley())
                   _NavItem(
                     icon: Icons.palette,
@@ -507,13 +491,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       AppRouteConstants.lists,
                       arguments: [ItemlistType.giglist],
                     ),
-                  ),
-                if (AppConfig.instance.appInUse == AppInUse.g && _profileId.isNotEmpty)
-                  _NavItem(
-                    icon: Icons.library_music_outlined,
-                    label: 'Songmates',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(AppRouteConstants.mates),
                   ),
                 if (AppFlavour.showGames())
                   _NavItem(
