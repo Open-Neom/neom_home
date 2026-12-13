@@ -534,7 +534,7 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     expanded: widget.expanded,
                     onTap: () => Sint.toNamed(AppRouteConstants.vstHome),
                   ),
-                if (AppFlavour.showDaw() && AppGates.canUseHiddenBeta())
+                if (AppFlavour.showDaw())
                   _NavItem(
                     icon: Icons.tune,
                     label: HomeTranslationConstants.navDaw.tr,

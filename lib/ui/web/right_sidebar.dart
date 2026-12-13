@@ -123,8 +123,10 @@ class RightSidebar extends StatelessWidget {
               accentColor: Color(0xFF38BDF8),
             ),
             const SizedBox(height: 14),
-            const _DawStudioCta(),
-            const SizedBox(height: 12),
+            if (AppFlavour.showDaw()) ...[
+              const _DawStudioCta(),
+              const SizedBox(height: 12),
+            ],
             const _GigMasteringCta(),
             const SizedBox(height: 24),
           ],
@@ -1053,13 +1055,7 @@ class _DawStudioCtaState extends State<_DawStudioCta> {
       onExit: (_) => setState(() => _hovered = false),
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
-        onTap: () {
-          AuthGuard.protect(
-            context,
-            () => Sint.toNamed(AppRouteConstants.dawProjects),
-            redirectRoute: AppRouteConstants.dawProjects,
-          );
-        },
+        onTap: () => Sint.toNamed(AppRouteConstants.dawProjects),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(14),
