@@ -145,12 +145,16 @@ class _WebTopBarState extends State<WebTopBar> with WidgetsBindingObserver {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if(AppFlavour.showAppBarAddBtn()) IconButton(
-                icon: const Icon(Icons.add_circle_outline, size: 22),
-                color: Colors.white70,
-                tooltip: HomeTranslationConstants.navCreate.tr,
-                onPressed: () => Sint.toNamed(AppRouteConstants.generator),
-              ),
+              if (AppFlavour.showAppBarAddBtn())
+                IconButton(
+                  icon: const Icon(Icons.add_circle_outline, size: 22),
+                  color: Colors.white70,
+                  tooltip: HomeTranslationConstants.navCreate.tr,
+                  onPressed: () => AuthGuard.protect(
+                    context,
+                    () => Sint.toNamed(AppRouteConstants.generator),
+                  ),
+                ),
               IconButton(
                 icon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 18),
                 color: Colors.white70,

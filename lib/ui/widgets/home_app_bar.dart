@@ -278,26 +278,43 @@ class _HomeAppBarState extends State<HomeAppBar> with WidgetsBindingObserver {
               }
             },
           ),
-        if(AppFlavour.showAppBarAddBtn()) IconButton(
+        if (AppFlavour.showAppBarAddBtn())
+          IconButton(
             padding: EdgeInsets.zero,
-            icon: const Icon(Icons.add_box_outlined, size: 25,),
+            icon: const Icon(Icons.add_box_outlined, size: 25),
             color: Colors.white70,
             onPressed: () {
-              if(!Sint.isRegistered<HomeController>()) {
-                AppConfig.logger.d("HomeController not registered, registering now");
-                Sint.put(HomeController());
-              }
-              Sint.find<HomeController>().modalBottomAddMenu(context);
-            }
-        ),
-        if(AppFlavour.showAppBarDirectoryBtn()) IconButton(
+              AuthGuard.protect(context, () {
+                if (!Sint.isRegistered<HomeController>()) {
+                  AppConfig.logger.d("HomeController not registered, registering now");
+                  Sint.put(HomeController());
+                }
+                Sint.find<HomeController>().modalBottomAddMenu(context);
+              });
+            },
+          ),
+        if (AppFlavour.showAppBarDirectoryBtn())
+          IconButton(
             padding: EdgeInsets.zero,
             icon: const FaIcon(FontAwesomeIcons.building),
             color: Colors.white70,
-            onPressed: () {
-              Sint.toNamed(AppRouteConstants.directory);
-            }
-        ),
+            onPressed: () => AuthGuard.protect(
+              context,
+              () => Sint.toNamed(AppRouteConstants.directory),
+              redirectRoute: AppRouteConstants.directory,
+            ),
+          ),
+        if (AppFlavour.showAppBarEventsBtn())
+          IconButton(
+            padding: EdgeInsets.zero,
+            icon: const FaIcon(FontAwesomeIcons.calendarDays),
+            color: Colors.white70,
+            onPressed: () => AuthGuard.protect(
+              context,
+              () => Sint.toNamed(AppRouteConstants.events),
+              redirectRoute: AppRouteConstants.events,
+            ),
+          ),
         _buildCartBadge(),
         buildNotificationFeed(context),
         if (AppFlavour.showAppBarSearchBtn())

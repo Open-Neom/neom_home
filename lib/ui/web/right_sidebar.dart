@@ -100,9 +100,7 @@ class RightSidebar extends StatelessWidget {
           ],
 
           if (AppConfig.instance.appInUse == AppInUse.e) ...[
-            const _FilAgendaMeetingCta(),
-            const SizedBox(height: 14),
-            const _FilGuadalajaraCta(),
+            const _EmxiAgendaMeetingCta(),
             const SizedBox(height: 24),
           ],
 
@@ -563,16 +561,17 @@ class _TopBookTile extends StatelessWidget {
   }
 }
 
-/// Direct public booking CTA for EMXI meetings at FIL Guadalajara 2026.
-class _FilAgendaMeetingCta extends StatelessWidget {
-  const _FilAgendaMeetingCta();
+/// Direct public booking CTA for general EMXI meetings & alliances (`/agendar`).
+class _EmxiAgendaMeetingCta extends StatelessWidget {
+  const _EmxiAgendaMeetingCta();
 
   @override
   Widget build(BuildContext context) {
     return const _BrandAgendaMeetingCta(
-      title: 'Agendar Reunión · FIL GDL 2026',
-      subtitle: 'Agendar reunión con EMXI en Stand M10 o Área de Profesionales',
-      badge: '28 nov – 6 dic · Ver horarios',
+      title: 'Agendar reunión con EMXI',
+      subtitle:
+          'Conoce al equipo de EMXI y platiquemos sobre proyectos, negocios o posibles lazos',
+      badge: 'Conviértete en aliado de EMXI',
       gradientColors: [Color(0xFF7F1D1D), Color(0xFF991B1B)],
       hoverColors: [Color(0xFF991B1B), Color(0xFFB91C1C)],
       accentColor: Colors.amberAccent,
@@ -689,93 +688,6 @@ class _BrandAgendaMeetingCtaState extends State<_BrandAgendaMeetingCta> {
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
                   ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// FIL Guadalajara 2025 call-to-action card.
-class _FilGuadalajaraCta extends StatefulWidget {
-  const _FilGuadalajaraCta();
-
-  @override
-  State<_FilGuadalajaraCta> createState() => _FilGuadalajaraCtaState();
-}
-
-class _FilGuadalajaraCtaState extends State<_FilGuadalajaraCta> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: () => Sint.toNamed(AppRouteConstants.filGuadalajara),
-        onLongPress: () => kDebugMode ? Sint.toNamed(AppRouteConstants.fil) : {},
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: _hovered
-                  ? [const Color(0xFF6A1B9A), const Color(0xFF8E24AA)]
-                  : [const Color(0xFF4A148C), const Color(0xFF7B1FA2)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: _hovered
-                ? [BoxShadow(color: const Color(0xFF7B1FA2).withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 4))]
-                : [],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.menu_book_rounded, color: Colors.amberAccent, size: 20),
-                  const SizedBox(width: 8),
-                  const Expanded(
-                    child: Text(
-                      'FIL Guadalajara 2026',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                  ),
-                  Icon(Icons.arrow_forward_ios, color: Colors.white.withValues(alpha: 0.6), size: 12),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Quiero participar en la\nFeria Internacional del Libro',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  fontSize: 12,
-                  height: 1.4,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.amberAccent.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.amberAccent.withValues(alpha: 0.4)),
-                ),
-                child: const Text(
-                  'Espacios limitados',
-                  style: TextStyle(color: Colors.amberAccent, fontSize: 10, fontWeight: FontWeight.w600),
                 ),
               ),
             ],

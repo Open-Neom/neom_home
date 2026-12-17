@@ -9,7 +9,9 @@ class HomeTabItem {
   final bool isActionButton; // Para identificar si abre modal o cambia página
   final String? route; // Por si alguna tab navega a otra pantalla full screen
 
-  bool get requiresAccount => title == AppTranslationConstants.events;
+  bool get requiresAccount =>
+      title == AppTranslationConstants.events ||
+      title == AppTranslationConstants.directory;
 
   /// IndexedStack mounts every child, including tabs that are not selected.
   /// Keep protected pages out of the tree until their account gate is open.

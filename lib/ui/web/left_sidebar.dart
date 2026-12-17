@@ -24,6 +24,8 @@ import 'package:neom_core/utils/constants/app_route_constants.dart';
 import 'package:neom_core/utils/enums/app_in_use.dart';
 import 'package:neom_core/utils/enums/itemlist_type.dart';
 import 'package:neom_core/utils/enums/search_type.dart';
+import 'package:neom_core/utils/enums/subscription_level.dart';
+import 'package:neom_core/utils/enums/subscription_status.dart';
 import 'package:neom_core/utils/enums/user_role.dart';
 import 'package:neom_core/utils/enums/verification_level.dart';
 import 'package:neom_core/utils/neom_error_logger.dart';
@@ -69,12 +71,25 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
       ? Sint.find<UserService>().profile.name
       : '';
 
-  /// True if user is creator-verified or has support+ role (for NUPALE/CASETE/Wallet)
+  /// True if user has an active creator+ subscription, legacy creator
+  /// verification, or support+ role (for NUPALE/CASETE/Wallet/ReleaseUpload).
   bool get _isCreatorOrSupport {
     if (!Sint.isRegistered<UserService>()) return false;
     final service = Sint.find<UserService>();
-    return service.profile.verificationLevel.value >= VerificationLevel.creator.value
-        || service.user.userRole.value >= UserRole.support.value;
+    if (service.user.userRole.value >= UserRole.support.value) return true;
+    final sub = service.userSubscription;
+    if (sub != null) {
+      final now = DateTime.now().millisecondsSinceEpoch;
+      final notExpired = sub.endDate <= 0 || sub.endDate > now;
+      final isActiveStatus = sub.status == SubscriptionStatus.active ||
+          sub.status == SubscriptionStatus.trial ||
+          sub.isInGracePeriod;
+      return notExpired &&
+          isActiveStatus &&
+          (sub.level?.value ?? SubscriptionLevel.freemium.value) >=
+              SubscriptionLevel.creator.value;
+    }
+    return service.profile.verificationLevel.value >= VerificationLevel.creator.value;
   }
 
   /// True if user has support+ role (for Release Upload and Admineom SSO)
@@ -458,7 +473,11 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     icon: Icons.business_outlined,
                     label: HomeTranslationConstants.navDirectory.tr,
                     expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(AppRouteConstants.directory),
+                    onTap: () => AuthGuard.protect(
+                      context,
+                      () => Sint.toNamed(AppRouteConstants.directory),
+                      redirectRoute: AppRouteConstants.directory,
+                    ),
                   ),
                 if (AppFlavour.showBooking() &&
                     (AppConfig.instance.appInUse == AppInUse.g || AppGates.canUseHiddenBeta()))
@@ -623,8 +642,7 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       onTap: () => Sint.toNamed(AppRouteConstants.caseteHome),
                     ),
                 ],
-                // Subscriber/Creator options
-                if (_isCreatorOrSupport) ...[
+                if (AppConfig.instance.appInUse == AppInUse.e) ...[
                   Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: widget.expanded ? 16 : 12,
@@ -632,6 +650,27 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     ),
                     child: const Divider(color: Colors.white12, height: 1),
                   ),
+                  _NavItem(
+                    icon: Icons.workspace_premium_outlined,
+                    label: AppTranslationConstants.subscription.tr,
+                    expanded: widget.expanded,
+                    onTap: () => AuthGuard.protect(
+                      context,
+                      () => Sint.toNamed(AppRouteConstants.subscriptionPlans),
+                      redirectRoute: AppRouteConstants.subscriptionPlans,
+                    ),
+                  ),
+                ],
+                // Subscriber/Creator options
+                if (_isCreatorOrSupport) ...[
+                  if (AppConfig.instance.appInUse != AppInUse.e)
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: widget.expanded ? 16 : 12,
+                        vertical: 8,
+                      ),
+                      child: const Divider(color: Colors.white12, height: 1),
+                    ),
                   if (AppFlavour.showReleaseUpload() && (_isCreatorOrSupport || _isSupportOrAbove))
                     _NavItem(
                       icon: AppFlavour.getAppItemIcon(),
@@ -674,7 +713,8 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       expanded: widget.expanded,
                       onTap: () => Sint.toNamed(AppRouteConstants.wallet),
                     ),
-                  if (AppFlavour.showServices()) ...[
+                  if (AppFlavour.showServices() &&
+                      AppConfig.instance.appInUse != AppInUse.e) ...[
                     _NavItem(
                       icon: Icons.room_service,
                       label: HomeTranslationConstants.navServices.tr,

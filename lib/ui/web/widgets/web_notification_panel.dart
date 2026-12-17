@@ -301,6 +301,10 @@ class _WebNotificationPanelState extends State<WebNotificationPanel> {
           Sint.toNamed(AppRouteConstants.listItems, arguments: activityFeed.activityReferenceId);
         }
         break;
+      case ActivityFeedType.physicalSale:
+      case ActivityFeedType.royaltyPaid:
+        Sint.toNamed(AppRouteConstants.wallet);
+        break;
       default:
         break;
     }

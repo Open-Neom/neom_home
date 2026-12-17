@@ -360,75 +360,113 @@ class HomeController extends SintController implements HomeService {
 
   @override
   Future<void> modalBottomAddMenu(BuildContext context) async {
+    if (!AuthGuard.isAuthenticated) {
+      AuthGuard.showGuestModal(context);
+      return;
+    }
+
     await Sint.bottomSheet(
-      Column(
-        children: <Widget>[
-          Container(
-            height: 300,
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            decoration: BoxDecoration(
-                color: AppColor.surfaceElevated,
-                borderRadius: const BorderRadius.all(Radius.circular(10.0))
-            ),
-            child: ListView.separated(
-                separatorBuilder:  (context, index) => const Divider(),
-                itemCount: HomeConstants.bottomMenuItems.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    leading: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(30)),
-                        color: Colors.teal[100],
+      SafeArea(
+        top: false,
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                child: Material(
+                  color: AppColor.surfaceElevated,
+                  borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+                  clipBehavior: Clip.antiAlias,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 300),
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      separatorBuilder: (context, index) => Divider(
+                        height: 1,
+                        color: AppColor.dividerColor,
                       ),
-                      child: Icon(HomeConstants.bottomMenuItems[index].icon, color: Colors.white),
+                      itemCount: HomeConstants.bottomMenuItems.length,
+                      itemBuilder: (context, index) {
+                        final item = HomeConstants.bottomMenuItems[index];
+                        return ListTile(
+                          leading: Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColor.getMain(),
+                            ),
+                            child: Icon(item.icon, color: Colors.white, size: 20),
+                          ),
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios,
+                            size: 16,
+                            color: Colors.white70,
+                          ),
+                          title: Text(
+                            item.title.tr,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 17,
+                            ),
+                          ),
+                          subtitle: Text(
+                            item.subtitle.tr,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: AppColor.textSecondary,
+                            ),
+                          ),
+                          onTap: () {
+                            Sint.pop();
+                            AuthGuard.protect(context, () {
+                              switch (item.title) {
+                                case CommonTranslationConstants.createPost:
+                                  if (kIsWeb && onWebCreatePost != null) {
+                                    onWebCreatePost!(context);
+                                  } else {
+                                    Sint.toNamed(item.appRoute);
+                                  }
+                                  break;
+                                case HomeTranslationConstants.organizeEvent:
+                                  Sint.toNamed(item.appRoute);
+                                  break;
+                                case HomeTranslationConstants.shareComment:
+                                  if (kIsWeb && onWebShareComment != null) {
+                                    onWebShareComment!(context);
+                                  } else {
+                                    Sint.toNamed(item.appRoute);
+                                  }
+                                  break;
+                              }
+                            });
+                          },
+                        );
+                      },
                     ),
-                    trailing: const Icon(Icons.arrow_forward_ios, size: 18,),
-                    title: Text(HomeConstants.bottomMenuItems[index].title.tr,
-                      style: const TextStyle(color: Colors.white, fontSize: 18),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Material(
+                  color: Colors.white,
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: SizedBox(
+                    height: 43,
+                    width: 43,
+                    child: InkWell(
+                      onTap: () => Sint.pop(),
+                      child: Icon(Icons.close, size: 25, color: Colors.grey[900]),
                     ),
-                    subtitle: Text(HomeConstants.bottomMenuItems[index].subtitle.tr,
-                      style: const TextStyle(fontSize: 15),),
-                    onTap: () {
-                      Sint.pop();
-                      AuthGuard.protect(context, () {
-                        switch (HomeConstants.bottomMenuItems[index].title) {
-                          case CommonTranslationConstants.createPost:
-                            if (kIsWeb && onWebCreatePost != null) {
-                              onWebCreatePost!(context);
-                            } else {
-                              Sint.toNamed(HomeConstants.bottomMenuItems[index].appRoute);
-                            }
-                            break;
-                          case HomeTranslationConstants.organizeEvent:
-                            Sint.toNamed(HomeConstants.bottomMenuItems[index].appRoute);
-                            break;
-                          case HomeTranslationConstants.shareComment:
-                            if (kIsWeb && onWebShareComment != null) {
-                              onWebShareComment!(context);
-                            } else {
-                              Sint.toNamed(HomeConstants.bottomMenuItems[index].appRoute);
-                            }
-                            break;
-                        }
-                      });
-                    },
-                  );
-                }
-            ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          Container(
-            height: 43, width: 43,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(Radius.circular(30))
-            ),
-            margin: const EdgeInsets.symmetric(vertical: 10),
-            child: GestureDetector(
-              onTap: () => Sint.pop(),
-              child: Icon(Icons.close, size: 25, color: Colors.grey[900])
-            )
-          ),
-        ],
+        ),
       ),
       elevation: 0,
       backgroundColor: AppTheme.canvasColor50(context),
