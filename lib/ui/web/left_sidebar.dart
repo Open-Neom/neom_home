@@ -209,8 +209,8 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
               children: [
                 if (AppConfig.instance.appInUse == AppInUse.c) ...[
                   _NavItem(
-                    icon: Icons.waves_rounded,
-                    label: 'cyberTabPulse'.tr,
+                    icon: Icons.home_rounded,
+                    label: 'cyberTabAgora'.tr,
                     expanded: widget.expanded,
                     isActive: widget.currentTabIndex == 0,
                     onTap: () => widget.onTabSelected(0),
@@ -228,11 +228,18 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     },
                   ),
                   _NavItem(
-                    icon: Icons.biotech_outlined,
-                    label: 'cyberTabLab'.tr,
+                    icon: Icons.waves_rounded,
+                    label: 'cyberTabPulse'.tr,
                     expanded: widget.expanded,
                     isActive: widget.currentTabIndex == 1,
                     onTap: () => widget.onTabSelected(1),
+                  ),
+                  _NavItem(
+                    icon: Icons.biotech_outlined,
+                    label: 'cyberTabLab'.tr,
+                    expanded: widget.expanded,
+                    isActive: widget.currentTabIndex == 2,
+                    onTap: () => widget.onTabSelected(2),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: widget.expanded ? 6 : 4, vertical: 8),
@@ -295,19 +302,12 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     icon: Icons.podcasts_outlined,
                     label: 'cyberTabSanctuary'.tr,
                     expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 2,
-                    onTap: () => widget.onTabSelected(2),
-                  ),
-                  _NavItem(
-                    icon: Icons.science_outlined,
-                    label: 'cyberTabJournal'.tr,
-                    expanded: widget.expanded,
                     isActive: widget.currentTabIndex == 3,
                     onTap: () => widget.onTabSelected(3),
                   ),
                   _NavItem(
-                    icon: Icons.dynamic_feed_outlined,
-                    label: 'cyberTabAgora'.tr,
+                    icon: Icons.science_outlined,
+                    label: 'cyberTabJournal'.tr,
                     expanded: widget.expanded,
                     isActive: widget.currentTabIndex == 4,
                     onTap: () => widget.onTabSelected(4),
