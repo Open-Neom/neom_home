@@ -86,10 +86,11 @@ class RightSidebar extends StatelessWidget {
 
           const SizedBox(height: 24),
 
-          // D. Mini releases
-          const WebMiniReleases(),
-
-          const SizedBox(height: 24),
+          // D. Mini releases (EMXI & Gigmeout — omitted on Cyberneom so its feed stays ad-hoc)
+          if (AppConfig.instance.appInUse != AppInUse.c) ...[
+            const WebMiniReleases(),
+            const SizedBox(height: 24),
+          ],
 
           if (NeomAdRegistry.buildAdSlotFn != null) ...[
             NeomAdRegistry.buildAdSlotFn!(
