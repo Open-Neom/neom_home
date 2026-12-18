@@ -299,6 +299,12 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     ),
                   ),
                   _NavItem(
+                    icon: Icons.view_in_ar_rounded,
+                    label: 'Experiencias 3D',
+                    expanded: widget.expanded,
+                    onTap: () => Sint.toNamed(AppRouteConstants.chamberExperiences),
+                  ),
+                  _NavItem(
                     icon: Icons.podcasts_outlined,
                     label: 'cyberTabSanctuary'.tr,
                     expanded: widget.expanded,
@@ -312,18 +318,20 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     isActive: widget.currentTabIndex == 4,
                     onTap: () => widget.onTabSelected(4),
                   ),
-                  _NavItem(
-                    icon: Icons.monitor_heart_outlined,
-                    label: 'Monitor EEG',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed('/eeg'),
-                  ),
-                  _NavItem(
-                    icon: Icons.speed_outlined,
-                    label: 'PAR Readiness',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed('/par'),
-                  ),
+                  if (AppGates.canUseCyberneomLab()) ...[
+                    _NavItem(
+                      icon: Icons.monitor_heart_outlined,
+                      label: 'Monitor EEG',
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed('/eeg'),
+                    ),
+                    _NavItem(
+                      icon: Icons.speed_outlined,
+                      label: 'PAR Readiness',
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed('/par'),
+                    ),
+                  ],
                   _NavItem(
                     icon: Icons.headphones_outlined,
                     label: HomeTranslationConstants.navAudio.tr,
