@@ -299,12 +299,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     ),
                   ),
                   _NavItem(
-                    icon: Icons.view_in_ar_rounded,
-                    label: 'Experiencias 3D',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(AppRouteConstants.chamberExperiences),
-                  ),
-                  _NavItem(
                     icon: Icons.podcasts_outlined,
                     label: 'cyberTabSanctuary'.tr,
                     expanded: widget.expanded,
