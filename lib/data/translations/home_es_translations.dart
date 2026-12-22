@@ -51,7 +51,7 @@ class HomeEsTranslations {
     HomeTranslationConstants.navHome: 'Inicio',
     HomeTranslationConstants.navSearch: 'Buscar',
     HomeTranslationConstants.navEvents: 'Eventos',
-    HomeTranslationConstants.navChamber: 'Camara Neom',
+    HomeTranslationConstants.navChamber: 'Cámara Neom',
     HomeTranslationConstants.navLevitation: 'Levitación',
     HomeTranslationConstants.navInter: 'Interfaz',
     HomeTranslationConstants.navBooks: 'Libros',

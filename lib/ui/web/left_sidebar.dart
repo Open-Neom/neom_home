@@ -227,20 +227,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       }
                     },
                   ),
-                  _NavItem(
-                    icon: Icons.waves_rounded,
-                    label: 'cyberTabPulse'.tr,
-                    expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 1,
-                    onTap: () => widget.onTabSelected(1),
-                  ),
-                  _NavItem(
-                    icon: Icons.biotech_outlined,
-                    label: 'cyberTabLab'.tr,
-                    expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 2,
-                    onTap: () => widget.onTabSelected(2),
-                  ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: widget.expanded ? 6 : 4, vertical: 8),
                     child: Tooltip(
@@ -273,9 +259,16 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                                   ? MainAxisAlignment.start
                                   : MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.auto_awesome,
+                                Image.asset(
+                                  AppFlavour.getIconPath(),
+                                  width: 24,
+                                  height: 24,
                                   color: Theme.of(context).colorScheme.primary,
-                                  size: 22,
+                                  errorBuilder: (_, _, _) => Icon(
+                                    Icons.graphic_eq_rounded,
+                                    color: Theme.of(context).colorScheme.primary,
+                                    size: 22,
+                                  ),
                                 ),
                                 if (widget.expanded) ...[
                                   const SizedBox(width: 12),
@@ -298,12 +291,23 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       ),
                     ),
                   ),
+                  if (AppGates.canUseCyberneomLab())
+                    _NavItem(
+                      icon: Icons.biotech_outlined,
+                      label: 'cyberTabLab'.tr,
+                      expanded: widget.expanded,
+                      isActive: widget.currentTabIndex == 2,
+                      onTap: () => widget.onTabSelected(2),
+                    ),
                   _NavItem(
                     icon: Icons.science_outlined,
                     label: 'cyberTabJournal'.tr,
                     expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 3,
-                    onTap: () => widget.onTabSelected(3),
+                    isActive: widget.currentTabIndex ==
+                        (AppGates.canUseCyberneomLab() ? 3 : 2),
+                    onTap: () => widget.onTabSelected(
+                      AppGates.canUseCyberneomLab() ? 3 : 2,
+                    ),
                   ),
                   if (AppGates.canUseCyberneomLab()) ...[
                     _NavItem(
@@ -325,13 +329,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       label: HomeTranslationConstants.navLevitation.tr,
                       expanded: widget.expanded,
                       onTap: () => Sint.toNamed(AppRouteConstants.levitationLab),
-                    ),
-                  if (AppFlavour.showInterComm() && AppGates.canUseHiddenBeta() && _isSupportOrAbove)
-                    _NavItem(
-                      icon: Icons.compare_arrows,
-                      label: HomeTranslationConstants.navInter.tr,
-                      expanded: widget.expanded,
-                      onTap: () => Sint.toNamed('/inter'),
                     ),
                 ] else ...[
                 _NavItem(

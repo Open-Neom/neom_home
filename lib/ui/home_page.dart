@@ -132,6 +132,7 @@ class HomePage extends StatelessWidget {
           onTabSelected: (int index) => controller.selectTab(index, context: context),
           items: tabs.map((tab) => NeomBottomAppBarItem(
               iconData: tab.icon,
+              iconBuilder: tab.iconBuilder,
               text: tab.title.tr
           )).toList(),
           showText: AppFlavour.showBottomBarLabels(),

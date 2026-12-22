@@ -5,6 +5,7 @@ import 'package:neom_commons/utils/constants/translations/app_translation_consta
 class HomeTabItem {
   final String title;
   final IconData icon;
+  final Widget Function(Color color, double size)? iconBuilder;
   final Widget? page; // Si es null, es un botón de acción (como el central)
   final bool isActionButton; // Para identificar si abre modal o cambia página
   final String? route; // Por si alguna tab navega a otra pantalla full screen
@@ -22,6 +23,7 @@ class HomeTabItem {
   HomeTabItem({
     required this.title,
     required this.icon,
+    this.iconBuilder,
     this.page,
     this.isActionButton = false,
     this.route,

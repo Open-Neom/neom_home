@@ -255,8 +255,10 @@ class HomeController extends SintController implements HomeService {
 
   void initTabs(List<HomeTabItem> tabs) {
     _tabs = tabs;
-    if (_currentIndex.value >= 0 && _currentIndex.value < tabs.length &&
-        tabs[_currentIndex.value].requiresAccount &&
+    if (_currentIndex.value < 0 || _currentIndex.value >= tabs.length) {
+      _currentIndex.value = 0;
+      toIndex = 0;
+    } else if (tabs[_currentIndex.value].requiresAccount &&
         !AuthGuard.isAuthenticated) {
       _currentIndex.value = 0;
       toIndex = 0;
