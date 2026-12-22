@@ -299,18 +299,11 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                     ),
                   ),
                   _NavItem(
-                    icon: Icons.podcasts_outlined,
-                    label: 'cyberTabSanctuary'.tr,
-                    expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 3,
-                    onTap: () => widget.onTabSelected(3),
-                  ),
-                  _NavItem(
                     icon: Icons.science_outlined,
                     label: 'cyberTabJournal'.tr,
                     expanded: widget.expanded,
-                    isActive: widget.currentTabIndex == 4,
-                    onTap: () => widget.onTabSelected(4),
+                    isActive: widget.currentTabIndex == 3,
+                    onTap: () => widget.onTabSelected(3),
                   ),
                   if (AppGates.canUseCyberneomLab()) ...[
                     _NavItem(
@@ -326,18 +319,6 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                       onTap: () => Sint.toNamed('/par'),
                     ),
                   ],
-                  _NavItem(
-                    icon: Icons.headphones_outlined,
-                    label: HomeTranslationConstants.navAudio.tr,
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(AppRouteConstants.audioPlayer),
-                  ),
-                  _NavItem(
-                    icon: Icons.record_voice_over_outlined,
-                    label: 'Salas en Vivo',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed(AppRouteConstants.liveDiscover),
-                  ),
                   if (AppFlavour.showLevitation())
                     _NavItem(
                       icon: Icons.waves,
@@ -726,7 +707,8 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                   ],
                 ],
                 if (_isAboveSubscriber &&
-                    AppConfig.instance.appInUse == AppInUse.e) ...[
+                    (AppConfig.instance.appInUse == AppInUse.e ||
+                        AppConfig.instance.appInUse == AppInUse.c)) ...[
                   Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: widget.expanded ? 16 : 12,
@@ -757,12 +739,33 @@ class _LeftSidebarState extends State<LeftSidebar> with WidgetsBindingObserver {
                         ],
                       ),
                     ),
-                  _NavItem(
-                    icon: Icons.auto_stories_outlined,
-                    label: 'Neom DesignCraft',
-                    expanded: widget.expanded,
-                    onTap: () => Sint.toNamed('/publisher'),
-                  ),
+                  if (AppConfig.instance.appInUse == AppInUse.e)
+                    _NavItem(
+                      icon: Icons.auto_stories_outlined,
+                      label: 'Neom DesignCraft',
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed('/publisher'),
+                    ),
+                  if (AppConfig.instance.appInUse == AppInUse.c) ...[
+                    _NavItem(
+                      icon: Icons.podcasts_outlined,
+                      label: 'cyberTabSanctuary'.tr,
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed('/sanctuary'),
+                    ),
+                    _NavItem(
+                      icon: Icons.headphones_outlined,
+                      label: HomeTranslationConstants.navAudio.tr,
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed(AppRouteConstants.audioPlayer),
+                    ),
+                    _NavItem(
+                      icon: Icons.record_voice_over_outlined,
+                      label: 'Salas en Vivo',
+                      expanded: widget.expanded,
+                      onTap: () => Sint.toNamed(AppRouteConstants.liveDiscover),
+                    ),
+                  ],
                 ],
                 if (AdmineomSsoLauncher.canAccess(minimumRole: UserRole.support)) ...[
                   Padding(
